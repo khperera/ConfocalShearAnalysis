@@ -8,7 +8,6 @@ from skimage import filters
 from skimage import img_as_ubyte
 from skimage.transform import rescale as scale1
 from sklearn.neighbors import BallTree
-import napari
 import pandas as pd
 import skimage as ski
 import scipy 
@@ -153,6 +152,7 @@ class ImageSegment():
         saver.save_pd_as_csv(dataframe = self.entity_info_df, name = "neighborposRadiusmapping")
 
     def napari_viewer(self):
+        import napari  # Optional interactive viewer; keep CPU processing headless.
         viewer = napari.view_image(self.img, name = "Image Stack")
         
         particle_centers = self.particle_centers[:,1:4]
@@ -646,5 +646,3 @@ class ImageSegment():
         mask = ~np.isin(self.particle_centers[:, 0], values_to_remove)
 
         self.particle_centers = self.particle_centers[mask]
-
-

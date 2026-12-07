@@ -73,8 +73,9 @@ class ImageCollection():
 
     def apply_segmentation(self, segment_config_file_path = None):
         """applies a segmentation operation to all images in stack. Can give a custom config"""
-        if segment_config_file_path is None:
-            config_file_path_segment = self.config_file_path
+        config_file_path_segment = (
+            self.config_file_path if segment_config_file_path is None else segment_config_file_path
+        )
         image_segmentor = segmentor.ImageSegment(config_file_path=config_file_path_segment)
 
         for image in self.image_storage.values():
@@ -138,8 +139,9 @@ class ImageCollection():
       
     def segment_3d_image(self, segment_config_file_path = None):
         """applies a segmentation operation to 3D stack. Can give a custom config"""
-        if segment_config_file_path is None:
-            config_file_path_segment = self.config_file_path
+        config_file_path_segment = (
+            self.config_file_path if segment_config_file_path is None else segment_config_file_path
+        )
         image_segmentor = segmentor_3d.ImageSegment(config_file_path=config_file_path_segment)
         image_segmentor.apply_segmentation(self.holder_3d)
         self.particle_data3d = image_segmentor.return_particledata()
